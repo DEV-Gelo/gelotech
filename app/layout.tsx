@@ -22,7 +22,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://gelotech.website";
+const siteUrl = "https://www.gelotech.website/";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -1,4 +1,4 @@
-const siteUrl = "https://gelotech.website";
+const siteUrl = "https://www.gelotech.website/";
 
 const jsonLd = {
   "@context": "https://schema.org",
