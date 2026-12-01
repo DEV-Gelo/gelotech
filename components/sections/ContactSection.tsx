@@ -1,0 +1,168 @@
+"use client";
+
+import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+{
+  /* Topic data */
+}
+const topics = [
+  { label: "Web Development", value: "web-development" },
+  { label: "Web Design", value: "web-design" },
+  { label: "SaaS Development", value: "saas" },
+  { label: "Freelance Project", value: "freelance" },
+  { label: "Other", value: "other" },
+];
+
+export default function ContactSection() {
+  return (
+    <section
+      id="contact"
+      className="relative flex min-h-full flex-col overflow-hidden bg-[url('/Winnipeg_BG.webp')] bg-cover bg-center bg-no-repeat px-[clamp(16px,4vw,40px)] py-[clamp(32px,5vw,64px)] before:absolute before:inset-0 before:bg-linear-to-r before:from-background before:via-background/90 before:to-background/10"
+    >
+      <div className="grid flex-1 grid-cols-1 gap-10 xl:grid-cols-2 xl:gap-8">
+        {/* LEFT CONTENT */}
+
+        <div className="flex flex-col justify-center z-10">
+          {/* SECTION LABEL */}
+
+          <div className="mb-5 flex w-fit items-center gap-3 rounded-full border border-border-accent px-3 py-1">
+            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
+
+            <span className="font-display text-xs tracking-widest text-accent">
+              {`Let's Connect`}
+            </span>
+          </div>
+
+          {/* HEADING */}
+
+          <h2 className="font-display text-[clamp(36px,4vw,64px)] leading-[1.05] font-semibold tracking-tight text-foreground">
+            Get In <span className="text-accent">Touch</span>
+          </h2>
+
+          <p className="mt-3 font-michroma">
+            {`Have a project in mind? Let's discuss it!`}
+          </p>
+
+          <p className="mt-3 max-w-lg font-sans text-base leading-relaxed text-foreground-muted">
+            {`I'm always open to new opportunities, freelance projects
+            and interesting ideas. Feel free to reach out!`}
+          </p>
+
+          {/* CONTACT INFORMATION */}
+
+          <div className="mt-6 flex flex-col items-start gap-3">
+            <a
+              href="mailto:hello@ws.dev"
+              className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
+            >
+              <Mail size={17} className="text-accent" />
+              hello@gelotech.com
+            </a>
+
+            <div className="flex items-center gap-3 text-sm text-foreground">
+              <MapPin size={17} className="text-accent" />
+              Winnipeg, Canada
+            </div>
+
+            <a
+              href="https://www.linkedin.com/in/oleg-chychkov-a63038234/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
+            >
+              <FaLinkedinIn size={17} className="text-accent" />
+              linkedin.com/in/oleg-chychkov
+            </a>
+
+            <a
+              href="https://github.com/DEV-Gelo"
+              target="_blank"
+              rel="noreferrer"
+              className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
+            >
+              <FaGithub size={17} className="text-accent" />
+              github.com/DEV-Gelo
+            </a>
+          </div>
+        </div>
+
+        {/* CONTACT FORM */}
+
+        <div className="flex flex-col justify-center z-10">
+          <form
+            className="flex flex-col gap-3"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            {/* NAME */}
+
+            <Input
+              type="text"
+              name="name"
+              placeholder="Your Name *"
+              required
+              className="h-11 border-border bg-background-secondary text-foreground placeholder:text-foreground-muted focus-visible:border-accent focus-visible:ring-accent/20"
+            />
+
+            {/* EMAIL */}
+
+            <Input
+              type="email"
+              name="email"
+              placeholder="Your Email *"
+              required
+              className="h-11 border-border bg-background-secondary text-foreground placeholder:text-foreground-muted focus-visible:border-accent focus-visible:ring-accent/20"
+            />
+
+            {/* TOPIC */}
+
+            <Select name="topic" items={topics}>
+              <SelectTrigger className="h-11 w-full border-border bg-background-secondary focus:ring-accent/20">
+                <SelectValue className="text-sm" placeholder="Select Topic" />
+              </SelectTrigger>
+
+              <SelectContent>
+                {topics.map((topic) => (
+                  <SelectItem key={topic.value} value={topic.value}>
+                    {topic.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* MESSAGE */}
+
+            <Textarea
+              name="message"
+              placeholder="Your Message *"
+              required
+              className="min-h-28 resize-none border-border bg-background-secondary text-foreground placeholder:text-foreground-muted focus-visible:border-accent focus-visible:ring-accent/20"
+            />
+
+            {/* SUBMIT BUTTON */}
+
+            <Button
+              type="submit"
+              className="h-11 w-full bg-accent font-semibold text-background hover:bg-accent-hover"
+            >
+              Send Message
+              <ArrowRight size={16} />
+            </Button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

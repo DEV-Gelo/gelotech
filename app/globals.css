@@ -1,26 +1,241 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ================================
+   WS WEB SOLUTIONS - DESIGN SYSTEM
+================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Main Colors */
+  --background: #17171b;
+  --background-main: #111114;
+  --foreground: #f5f5f5;
+
+  /* Backgrounds */
+  --background-secondary: #1e1e23;
+  --background-tertiary: #29292f;
+
+  /* Cards */
+  --card: #1e1e23;
+  --card-foreground: #f5f5f5;
+
+  /* Popover */
+  --popover: #1e1e23;
+  --popover-foreground: #f5f5f5;
+
+  /* Primary */
+  --primary: #e8ff00;
+  --primary-foreground: #17171b;
+
+  /* Secondary */
+  --secondary: #29292f;
+  --secondary-foreground: #f5f5f5;
+
+  /* Muted */
+  --muted: #29292f;
+  --muted-foreground: #a5a5af;
+
+  /* Accent */
+  --accent: #e8ff00;
+  --accent-foreground: #17171b;
+  --accent-hover: #d4e900;
+
+  /* Destructive */
+  --destructive: #ef4444;
+
+  /* Borders */
+  --border: #35353d;
+  --border-accent: rgba(232, 255, 0, 0.7);
+  --input: #35353d;
+  --ring: #e8ff00;
+
+  /* Charts */
+  --chart-1: #e8ff00;
+  --chart-2: #a5a5af;
+  --chart-3: #55555f;
+  --chart-4: #35353d;
+  --chart-5: #29292f;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #1e1e23;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #e8ff00;
+  --sidebar-primary-foreground: #17171b;
+  --sidebar-accent: #29292f;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #35353d;
+  --sidebar-ring: #e8ff00;
+
+  /* Typography */
+  --font-body: var(--font-inter);
+  --font-heading: var(--font-montserrat);
+  --font-michroma: var(--font-michroma);
 }
 
+/* ================================
+   Tailwind Theme
+================================ */
 @theme inline {
+  /* Background */
   --color-background: var(--background);
+  --color-background: var(--background-main);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Foreground */
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
+
+  /* Typography */
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-michroma: var(--font-michroma);
+
+  /* shadcn/ui */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ================================
+   RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  background-color: var(--background);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ================================
+   SELECTION
+================================ */
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* ================================
+   LINKS
+================================ */
+
+a {
+  text-decoration: none;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/*  ================================
+    Typography 
+  ================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
