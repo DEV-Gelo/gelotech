@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+import { Label } from "@/components/ui/label";
+
 import {
   Select,
   SelectContent,
@@ -81,6 +83,7 @@ export default function ContactSection() {
               href="https://www.linkedin.com/in/oleg-chychkov-a63038234/"
               target="_blank"
               rel="noreferrer"
+              aria-label="Visit my LinkedIn profile"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <FaLinkedinIn size={17} className="text-accent" />
@@ -91,6 +94,7 @@ export default function ContactSection() {
               href="https://github.com/DEV-Gelo"
               target="_blank"
               rel="noreferrer"
+              aria-label="Visit my GitHub profile"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <FaGithub size={17} className="text-accent" />
@@ -127,21 +131,26 @@ export default function ContactSection() {
             />
 
             {/* TOPIC */}
+            <div className="space-y-2">
+              <Label htmlFor="topic">Topic</Label>
 
-            <Select name="topic" items={topics}>
-              <SelectTrigger className="h-11 w-full border-border bg-background-secondary focus:ring-accent/20">
-                <SelectValue className="text-sm" placeholder="Select Topic" />
-              </SelectTrigger>
+              <Select name="topic" items={topics}>
+                <SelectTrigger
+                  id="topic"
+                  className="h-11 w-full border-border bg-background-secondary focus:ring-accent/20"
+                >
+                  <SelectValue className="text-sm" placeholder="Select Topic" />
+                </SelectTrigger>
 
-              <SelectContent>
-                {topics.map((topic) => (
-                  <SelectItem key={topic.value} value={topic.value}>
-                    {topic.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
+                <SelectContent>
+                  {topics.map((topic) => (
+                    <SelectItem key={topic.value} value={topic.value}>
+                      {topic.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             {/* MESSAGE */}
 
             <Textarea

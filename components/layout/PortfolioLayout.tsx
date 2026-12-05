@@ -67,7 +67,7 @@ export default function PortfolioLayout({
         <NavigationRail activeSection={activeSection} />
       </div>
 
-      <span className="mt-4 block text-center text-sm text-secondary md:absolute md:bottom-2 md:left-1/2 md:mt-0 md:-translate-x-1/2">
+      <span className="mt-4 block text-center text-sm md:absolute md:bottom-2 md:left-1/2 md:mt-0 md:-translate-x-1/2">
         &copy; 2026 Oleg Chychkov. All rights reserved.
       </span>
     </div>

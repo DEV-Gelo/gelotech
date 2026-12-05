@@ -110,9 +110,9 @@ export default function ProjectsSection() {
                   {/* PROJECT CONTENT */}
 
                   <div className="flex flex-1 flex-col px-1 pt-4">
-                    <h3 className="font-display text-xl font-semibold text-foreground">
+                    <h2 className="font-display text-xl font-semibold text-foreground">
                       {project.title}
-                    </h3>
+                    </h2>
 
                     <p className="mt-2 min-h-12 text-sm leading-relaxed text-foreground-muted">
                       {project.description}

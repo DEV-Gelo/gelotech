@@ -9,10 +9,12 @@ const socialLinks = [
   {
     icon: FaGithub,
     href: "https://github.com/DEV-Gelo",
+    ariaLabel: "Visit my GitHub profile",
   },
   {
     icon: FaLinkedinIn,
     href: "https://www.linkedin.com/in/oleg-chychkov-a63038234/",
+    ariaLabel: "Visit my LinkedIn profile",
   },
 ];
 
@@ -30,6 +32,7 @@ export default function ProfileSidebar() {
         <Image
           src="/Photo.webp"
           alt="Profile Image"
+          preload
           width={250}
           height={250}
           className="object-cover rounded-lg h-auto"
@@ -71,6 +74,7 @@ export default function ProfileSidebar() {
             href={link.href}
             target="_blank"
             rel="noreferrer"
+            aria-label={link.ariaLabel}
             className="text-foreground-muted hover:text-accent transition-colors bg-background-tertiary p-2 rounded-lg"
           >
             <link.icon size={24} />

@@ -106,7 +106,7 @@ export default function HomeSection() {
             <stat.icon className="w-6 h-6 text-accent shrink-0" />
 
             <div>
-              <h3 className="text-2xl font-display font-bold">{stat.value}</h3>
+              <h2 className="text-2xl font-display font-bold">{stat.value}</h2>
 
               <p className="text-sm text-muted-foreground">{stat.label}</p>
             </div>
