@@ -28,14 +28,16 @@ export default function ProfileSidebar() {
         </div>
       </div>
       {/* Profile Image */}
-      <div className="flex aspect-square w-1/2 h-auto items-center justify-center bg-background-secondary mt-2">
+      <div className="flex aspect-square max-w-62.5 w-1/2 h-auto items-center justify-center bg-background-secondary mt-2">
         <Image
           src="/Photo.webp"
           alt="Profile Image"
           preload
+          fetchPriority="high"
           width={250}
           height={250}
-          className="object-cover rounded-lg h-auto"
+          sizes="(max-width: 768px) 50vw, 250px"
+          className="object-cover rounded-lg h-full w-full"
         />
       </div>
 
@@ -61,7 +63,9 @@ export default function ProfileSidebar() {
         <div className="flex my-1 w-full max-w-40 items-center gap-3 border-b border-border pb-2">
           <Mail size={20} className="shrink-0 text-primary" />
           <p className="font-sans text-sm text-foreground">
-            hello@gelotech.com
+            <a href="mailto:hello@gelotech.com" className="hover:text-accent">
+              hello@gelotech.com
+            </a>
           </p>
         </div>
       </div>

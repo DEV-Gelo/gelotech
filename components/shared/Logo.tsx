@@ -18,7 +18,7 @@ export default function Logo({
         alt="GELOTECH Logo"
         width={imageSize}
         height={imageSize}
-        className="object-contain h-auto"
+        className="object-contain"
       />
 
       <p
