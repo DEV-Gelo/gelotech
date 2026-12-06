@@ -3,6 +3,7 @@ import { Inter, Montserrat, Michroma } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/seo/json-ld";
 import { cn } from "@/lib/utils";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const michroma = Michroma({
   weight: "400",
@@ -102,6 +103,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn("font-sans", montserrat.variable)}>
+      <GoogleTagManager gtmId="GTM-K4N3MZSC" />
       <body className={`${inter.variable} ${michroma.variable}`}>
         <JsonLd />
         {children}
