@@ -10,11 +10,13 @@ const socialLinks = [
     icon: FaGithub,
     href: "https://github.com/DEV-Gelo",
     ariaLabel: "Visit my GitHub profile",
+    platform: "github",
   },
   {
     icon: FaLinkedinIn,
     href: "https://www.linkedin.com/in/oleg-chychkov-a63038234/",
     ariaLabel: "Visit my LinkedIn profile",
+    platform: "linkedin",
   },
 ];
 
@@ -63,7 +65,12 @@ export default function ProfileSidebar() {
         <div className="flex my-1 w-full max-w-40 items-center gap-3 border-b border-border pb-2">
           <Mail size={20} className="shrink-0 text-primary" />
           <p className="font-sans text-sm text-foreground">
-            <a href="mailto:hello@gelotech.com" className="hover:text-accent">
+            <a
+              href="mailto:hello@gelotech.com"
+              data-gtm-event="email_click"
+              data-gtm-location="profile_sidebar"
+              className="hover:text-accent"
+            >
               hello@gelotech.com
             </a>
           </p>
@@ -74,11 +81,14 @@ export default function ProfileSidebar() {
       <div className="flex w-full items-center justify-center gap-3 mt-4">
         {socialLinks.map((link, index) => (
           <a
-            key={index}
+            key={link.platform + index}
             href={link.href}
             target="_blank"
             rel="noreferrer"
             aria-label={link.ariaLabel}
+            data-gtm-event="social_click"
+            data-gtm-platform={link.platform}
+            data-gtm-location="profile_sidebar"
             className="text-foreground-muted hover:text-accent transition-colors bg-background-tertiary p-2 rounded-lg"
           >
             <link.icon size={24} />
@@ -88,7 +98,13 @@ export default function ProfileSidebar() {
 
       {/* Action Buttons */}
       <div className="mt-4 flex w-full flex-col gap-3 px-10 md:px-0">
-        <a href="/resume.pdf" target="_blank" rel="noreferrer">
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          data-gtm-event="cv_download"
+          data-gtm-location="profile_sidebar"
+          rel="noreferrer"
+        >
           <Button variant="secondary" className="w-full min-h-10">
             Download CV
           </Button>

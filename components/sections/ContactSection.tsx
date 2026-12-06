@@ -67,7 +67,9 @@ export default function ContactSection() {
 
           <div className="mt-6 flex flex-col items-start gap-3">
             <a
-              href="mailto:hello@ws.dev"
+              href="mailto:hello@gelotech.com"
+              data-gtm-event="email_click"
+              data-gtm-location="contact_section"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <Mail size={17} className="text-accent" />
@@ -84,6 +86,9 @@ export default function ContactSection() {
               target="_blank"
               rel="noreferrer"
               aria-label="Visit my LinkedIn profile"
+              data-gtm-event="social_click"
+              data-gtm-platform="linkedin"
+              data-gtm-location="contact_section"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <FaLinkedinIn size={17} className="text-accent" />
@@ -95,6 +100,9 @@ export default function ContactSection() {
               target="_blank"
               rel="noreferrer"
               aria-label="Visit my GitHub profile"
+              data-gtm-event="social_click"
+              data-gtm-platform="github"
+              data-gtm-location="contact_section"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <FaGithub size={17} className="text-accent" />
