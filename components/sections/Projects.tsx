@@ -36,7 +36,7 @@ const projects = [
   {
     title: "GELOTECH",
     description: "Portfolio website for a web development company.",
-    image: "/projects/gelotech.png",
+    image: "/projects/portfolio.png",
     technologies: ["Next.js", "shadcn/ui", "Tailwind CSS"],
     liveUrl: "#",
     githubUrl: "#",
@@ -63,7 +63,7 @@ export default function ProjectsSection() {
         <div className="flex flex-row items-center gap-3 rounded-full border border-border-accent px-2">
           <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
 
-          <span className="font-display text-xs tracking-widest text-accent">
+          <span className="text-xs tracking-widest text-accent">
             My Projects
           </span>
         </div>
@@ -103,14 +103,14 @@ export default function ProjectsSection() {
                       alt={project.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-cover object-left transition-transform duration-500 hover:scale-105"
                     />
                   </div>
 
                   {/* PROJECT CONTENT */}
 
                   <div className="flex flex-1 flex-col px-1 pt-4">
-                    <h2 className="font-display text-xl font-semibold text-foreground">
+                    <h2 className="text-xl font-semibold text-foreground">
                       {project.title}
                     </h2>
 

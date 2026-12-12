@@ -41,8 +41,15 @@ export default function HomeSection() {
       {/* TOP LABEL */}
 
       <div className="hidden md:flex items-center justify-between border-b border-border pb-5">
-        <div className="flex items-center gap-3 font-michroma text-xs tracking-[0.2em] text-foreground-muted">
+        <div className="flex flex-col items-start gap-3 font-michroma text-xs tracking-[0.2em] text-foreground-muted">
           WELCOME TO GELOTECH
+          <div className="flex items-center justify-center gap-2 font-michroma text-[8px] text-foreground-muted uppercase">
+            <span>WEB DEVELOPMENT</span>
+            <span className="text-accent">.</span>
+            <span>BUSINESS AUTOMATION</span>
+            <span className="text-accent">.</span>
+            <span>SAAS</span>
+          </div>
         </div>
         <div className="hidden md:flex items-center justify-end lg:hidden z-50">
           <MobileMenu />
@@ -55,24 +62,24 @@ export default function HomeSection() {
         <div className="flex flex-col items-start">
           <div className="flex flex-row items-center gap-3 rounded-full border border-border-accent px-2 ">
             <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
-            <span className="font-display text-xs tracking-widest text-accent">
+            <span className="text-xs tracking-widest text-accent">
               Available for freelance
             </span>
           </div>
-          <h1 className="my-4 text-5xl leading-[1.08] font-semibold tracking-tight text-foreground xl:text-6xl">
-            {`Hi I'm`}
-            <span className="text-accent"> Oleg!</span>
+          <h1 className="my-4 text-5xl max-w-xl leading-[1.08] font-semibold tracking-tight text-foreground xl:text-6xl">
+            Web Developer in
+            <span className="text-accent"> Winnipeg</span>
           </h1>
-          <span className="flex flex-row items-center gap-2 font-michroma text-xl">
-            <Code2 size={20} strokeWidth={1.7} />
-            Full-Stack Developer & SaaS Builder
+          <span className="flex flex-row gap-2 font-michroma text-xl max-w-xl">
+            {/* <Code2 size={20} strokeWidth={1.7} /> */}
+            Full-Stack Developer Building Custom Websites & Web Applications
           </span>
 
-          <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-foreground-muted">
-            I build modern web applications and SaaS solutions that help
-            businesses grow and succeed. With a focus on clean code,
-            scalability, and user experience, I deliver high-quality software
-            that meets the needs of clients and users alike.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground-muted">
+            I help businesses turn ideas into powerful digital solutions. From
+            modern websites and custom web applications to business process
+            automation and SaaS products, I build scalable software designed to
+            improve efficiency and support business growth.
           </p>
 
           {/* ACTIONS */}
@@ -106,7 +113,7 @@ export default function HomeSection() {
             <stat.icon className="w-6 h-6 text-accent shrink-0" />
 
             <div>
-              <h2 className="text-2xl font-display font-bold">{stat.value}</h2>
+              <h2 className="text-2xl font-bold">{stat.value}</h2>
 
               <p className="text-sm text-muted-foreground">{stat.label}</p>
             </div>

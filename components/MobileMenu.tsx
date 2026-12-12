@@ -150,7 +150,7 @@ export default function MobileMenu() {
                     <div className="flex items-center gap-5">
                       <span className="text-xs text-accent">{item.number}</span>
 
-                      <span className="font-display text-4xl font-semibold uppercase tracking-wide text-foreground transition-colors duration-300 group-hover:text-accent">
+                      <span className="text-4xl font-semibold uppercase tracking-wide text-foreground transition-colors duration-300 group-hover:text-accent">
                         {item.name}
                       </span>
                     </div>

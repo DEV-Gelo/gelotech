@@ -43,14 +43,14 @@ export default function ContactSection() {
           <div className="mb-5 flex w-fit items-center gap-3 rounded-full border border-border-accent px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
 
-            <span className="font-display text-xs tracking-widest text-accent">
+            <span className="text-xs tracking-widest text-accent">
               {`Let's Connect`}
             </span>
           </div>
 
           {/* HEADING */}
 
-          <h2 className="font-display text-[clamp(36px,4vw,64px)] leading-[1.05] font-semibold tracking-tight text-foreground">
+          <h2 className="text-[clamp(36px,4vw,64px)] leading-[1.05] font-semibold tracking-tight text-foreground">
             Get In <span className="text-accent">Touch</span>
           </h2>
 
@@ -58,7 +58,7 @@ export default function ContactSection() {
             {`Have a project in mind? Let's discuss it!`}
           </p>
 
-          <p className="mt-3 max-w-lg font-sans text-base leading-relaxed text-foreground-muted">
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-foreground-muted">
             {`I'm always open to new opportunities, freelance projects
             and interesting ideas. Feel free to reach out!`}
           </p>

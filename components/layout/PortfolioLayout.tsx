@@ -58,7 +58,7 @@ export default function PortfolioLayout({
 
           <main
             ref={contentRef}
-            className="min-w-0 flex-1 overflow-visible md:min-h-0 md:overflow-y-auto"
+            className="min-w-0 flex-1 overflow-visible md:min-h-0 md:overflow-y-auto overflow-x-hidden"
           >
             {children}
           </main>

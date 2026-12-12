@@ -45,26 +45,24 @@ export default function ProfileSidebar() {
 
       {/* Profile Info */}
       <div className="mt-4 text-center">
-        <h2 className="font-display text-3xl font-semibold text-foreground">
+        <h2 className="text-3xl font-semibold text-foreground">
           Oleg Chychkov
         </h2>
 
-        <p className="mt-2 font-sans text-md tracking-wide">
-          Full-Stack Developer
-        </p>
+        <p className="mt-2 text-md tracking-wide">Full-Stack Developer</p>
       </div>
 
       <div className="flex flex-col items-center mt-4 w-full">
         {/* Location */}
-        <div className="flex w-full max-w-40 items-center gap-3">
+        <div className="flex w-full max-w-45 items-center gap-3">
           <MapPin size={20} className="shrink-0 text-primary" />
-          <p className="font-sans text-sm text-foreground">Winnipeg, Canada</p>
+          <p className="text-sm text-foreground">Winnipeg, Canada</p>
         </div>
 
         {/* Email */}
-        <div className="flex my-1 w-full max-w-40 items-center gap-3 border-b border-border pb-2">
+        <div className="flex my-1 w-full max-w-45 items-center gap-3 border-b border-border pb-2">
           <Mail size={20} className="shrink-0 text-primary" />
-          <p className="font-sans text-sm text-foreground">
+          <p className="text-sm text-foreground">
             <a
               href="mailto:hello@gelotech.com"
               data-gtm-event="email_click"
@@ -99,7 +97,7 @@ export default function ProfileSidebar() {
       {/* Action Buttons */}
       <div className="mt-4 flex w-full flex-col gap-3 px-10 md:px-0">
         <a
-          href="/resume.pdf"
+          href="/documents/Oleg-Chychkov-CV.pdf"
           target="_blank"
           data-gtm-event="cv_download"
           data-gtm-location="profile_sidebar"
@@ -113,7 +111,7 @@ export default function ProfileSidebar() {
           <Button className="w-full min-h-10">Contact Me</Button>
         </a>
       </div>
-      <div className="flex items-center justify-center gap-2 text-xs font-display font-medium tracking-widest uppercase mt-2">
+      <div className="flex items-center justify-center gap-2 text-xs font-medium tracking-widest uppercase mt-2">
         <span>BUILD</span>
         <span className="text-accent">.</span>
         <span>AUTOMATE</span>

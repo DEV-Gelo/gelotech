@@ -69,7 +69,7 @@ export default function HowIWork() {
           <div className="my-7 h-1 w-16 rounded-full bg-accent" />
 
           {/* Description */}
-          <p className="max-w-lg font-sans text-base leading-relaxed text-foreground-muted">
+          <p className="max-w-lg text-base leading-relaxed text-foreground-muted">
             I believe in clear communication, honest terms, and delivering real
             value. Here&apos;s how I work:
           </p>

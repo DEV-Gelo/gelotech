@@ -16,6 +16,10 @@ import {
   siGithub,
   siVercel,
   siGooglecloud,
+  siGooglesearchconsole,
+  siGoogletagmanager,
+  siGoogleanalytics,
+  siResend,
 } from "simple-icons";
 
 import { Code2, Zap, ShieldCheck } from "lucide-react";
@@ -64,11 +68,15 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Tools & DevOps",
+    title: "Tools & Integrations",
     technologies: [
       { name: "GitHub", icon: siGithub },
       { name: "Vercel", icon: siVercel },
       { name: "Google Cloud", icon: siGooglecloud },
+      { name: "Resend", icon: siResend },
+      { name: "GA", icon: siGoogleanalytics },
+      { name: "GTM", icon: siGoogletagmanager },
+      { name: "GSC", icon: siGooglesearchconsole },
     ],
   },
 ];
@@ -98,7 +106,7 @@ function BrandIcon({ technology }: { technology: Technology }) {
 function SkillCard({ category }: { category: SkillCategory }) {
   return (
     <div className="rounded-xl border border-border bg-background p-4 transition-all duration-300 hover:border-border-accent">
-      <h3 className="mb-4 font-display text-base font-semibold text-foreground">
+      <h3 className="mb-4 text-base font-semibold text-foreground">
         {category.title}
       </h3>
 
@@ -147,7 +155,7 @@ function CodeIllustration() {
 
         {/* Editor content */}
 
-        <div className="space-y-4 p-5 font-mono text-xs">
+        <div className="space-y-4 p-5 text-xs">
           <div className="flex gap-4">
             <span className="text-foreground-muted">01</span>
             <span className="text-purple-400">import</span>
@@ -226,7 +234,7 @@ export default function SkillsSection() {
           <div className="flex w-fit items-center gap-3 rounded-full border border-border-accent px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
 
-            <span className="font-display text-xs tracking-widest text-accent">
+            <span className="text-xs tracking-widest text-accent">
               My Skills
             </span>
           </div>
@@ -234,7 +242,7 @@ export default function SkillsSection() {
           {/* Heading */}
 
           <div>
-            <h2 className="font-display text-5xl font-semibold tracking-tight text-foreground xl:text-6xl">
+            <h2 className="text-5xl font-semibold tracking-tight text-foreground xl:text-6xl">
               Skills & <span className="text-accent">Technologies</span>
             </h2>
 

@@ -71,8 +71,7 @@
   --sidebar-ring: #e8ff00;
 
   /* Typography */
-  --font-body: var(--font-inter);
-  --font-heading: var(--font-montserrat);
+  --font-main: var(--font-montserrat);
   --font-michroma: var(--font-michroma);
 }
 
@@ -100,8 +99,7 @@
   --color-border-accent: var(--border-accent);
 
   /* Typography */
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
+  --font-main: var(--font-main);
   --font-michroma: var(--font-michroma);
 
   /* shadcn/ui */
@@ -159,7 +157,7 @@ html {
 
 body {
   background-color: var(--background);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-main), sans-serif;
   overflow-x: hidden;
 }
 
@@ -206,8 +204,9 @@ a {
 ================================ */
 
 button {
-  font: inherit;
   cursor: pointer;
+  font-family: var(--font-main), sans-serif;
+  font-weight: 400;
 }
 
 /*  ================================
@@ -220,12 +219,12 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-main), sans-serif;
   font-weight: 700;
 }
 
 body {
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-main), sans-serif;
 }
 
 @layer base {
