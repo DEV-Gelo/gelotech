@@ -74,7 +74,7 @@ export default function AboutSection() {
 
           <div className="w-60 mt-6">
             <a
-              href="/documents/Oleg-Chychkov-CV.pdf"
+              href="/documents/Oleg Chychkov — Full-Stack Web Developer Resume.pdf"
               target="_blank"
               rel="noreferrer"
               className="block w-full"

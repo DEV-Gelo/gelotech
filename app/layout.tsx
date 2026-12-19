@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "Modern web applications, SaaS solutions, and digital experiences for businesses.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/OGimage.jpeg",
         width: 1200,
         height: 630,
         alt: "GELOTECH — Oleg Chychkov Web Developer",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title: "GELOTECH | Oleg Chychkov — Web Developer",
     description:
       "Modern web applications, SaaS solutions, and digital experiences for businesses.",
-    images: ["/og-image.png"],
+    images: ["/OGimage.jpeg"],
   },
 
   robots: {

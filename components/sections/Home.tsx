@@ -36,7 +36,7 @@ export default function HomeSection() {
   return (
     <section
       id="home"
-      className="flex h-auto flex-col bg-background md:bg-[url('/bg-home.jpg')] bg-cover bg-center px-10 py-8"
+      className="flex h-auto flex-col bg-background md:bg-[url('/bg-home1.jpg')] bg-cover bg-fit bg-right px-10 py-8"
     >
       {/* TOP LABEL */}
 

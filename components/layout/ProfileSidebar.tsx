@@ -32,7 +32,7 @@ export default function ProfileSidebar() {
       {/* Profile Image */}
       <div className="flex aspect-square max-w-62.5 w-1/2 h-auto items-center justify-center bg-background-secondary mt-2">
         <Image
-          src="/Photo.webp"
+          src="/photo.jpeg"
           alt="Profile Image"
           preload
           fetchPriority="high"
@@ -97,7 +97,7 @@ export default function ProfileSidebar() {
       {/* Action Buttons */}
       <div className="mt-4 flex w-full flex-col gap-3 px-10 md:px-0">
         <a
-          href="/documents/Oleg-Chychkov-CV.pdf"
+          href="/documents/Oleg Chychkov — Full-Stack Web Developer Resume.pdf"
           target="_blank"
           data-gtm-event="cv_download"
           data-gtm-location="profile_sidebar"
