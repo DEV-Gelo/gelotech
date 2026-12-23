@@ -64,12 +64,12 @@ export default function ProfileSidebar() {
           <Mail size={20} className="shrink-0 text-primary" />
           <p className="text-sm text-foreground">
             <a
-              href="mailto:hello@gelotech.com"
+              href="mailto:contact@gelotech.website"
               data-gtm-event="email_click"
               data-gtm-location="profile_sidebar"
               className="hover:text-accent"
             >
-              hello@gelotech.com
+              contact@gelotech.website
             </a>
           </p>
         </div>

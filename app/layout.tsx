@@ -4,6 +4,7 @@ import "./globals.css";
 import JsonLd from "@/components/seo/json-ld";
 import { cn } from "@/lib/utils";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { Toaster } from "@/components/ui/sonner";
 
 const michroma = Michroma({
   weight: "400",
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <GoogleTagManager gtmId="GTM-K4N3MZSC" />
       <body className={`${inter.variable} ${michroma.variable}`}>
         <JsonLd />
+        <Toaster position="bottom-right" richColors />
         {children}
       </body>
     </html>

@@ -9,6 +9,18 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { Label } from "@/components/ui/label";
 
+import { Turnstile } from "@marsidev/react-turnstile";
+
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { sendContactMessage, type ContactFormState } from "@/actions/contact";
+import { toast } from "sonner";
+
 import {
   Select,
   SelectContent,
@@ -29,6 +41,33 @@ const topics = [
 ];
 
 export default function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const [turnstileToken, setTurnstileToken] = useState("");
+
+  const initialState: ContactFormState = {
+    success: false,
+    message: "",
+  };
+
+  const [state, formAction, pending] = useActionState(
+    sendContactMessage,
+    initialState,
+  );
+
+  useEffect(() => {
+    if (!state.message) return;
+
+    if (state.success) {
+      toast.success(state.message);
+      formRef.current?.reset();
+    } else {
+      const firstError = Object.values(state.errors ?? {}).flat()[0];
+
+      toast.error(firstError || state.message);
+    }
+  }, [state]);
+
   return (
     <section
       id="contact"
@@ -67,13 +106,13 @@ export default function ContactSection() {
 
           <div className="mt-6 flex flex-col items-start gap-3">
             <a
-              href="mailto:hello@gelotech.com"
+              href="mailto:contact@gelotech.website"
               data-gtm-event="email_click"
               data-gtm-location="contact_section"
               className="flex w-auto items-center gap-3 text-sm text-foreground transition-colors hover:text-accent"
             >
               <Mail size={17} className="text-accent" />
-              hello@gelotech.com
+              contact@gelotech.website
             </a>
 
             <div className="flex items-center gap-3 text-sm text-foreground">
@@ -115,8 +154,17 @@ export default function ContactSection() {
 
         <div className="flex flex-col justify-center z-10">
           <form
+            ref={formRef}
             className="flex flex-col gap-3"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={(event) => {
+              event.preventDefault();
+
+              const formData = new FormData(event.currentTarget);
+
+              startTransition(() => {
+                formAction(formData);
+              });
+            }}
           >
             {/* NAME */}
 
@@ -142,7 +190,7 @@ export default function ContactSection() {
             <div className="space-y-2">
               <Label htmlFor="topic">Topic</Label>
 
-              <Select name="topic" items={topics}>
+              <Select name="topic" items={topics} defaultValue="other">
                 <SelectTrigger
                   id="topic"
                   className="h-11 w-full border-border bg-background-secondary focus:ring-accent/20"
@@ -168,14 +216,32 @@ export default function ContactSection() {
               className="min-h-28 resize-none border-border bg-background-secondary text-foreground placeholder:text-foreground-muted focus-visible:border-accent focus-visible:ring-accent/20"
             />
 
+            {/* TURNSTILE CAPTCHA */}
+            <Turnstile
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+              onSuccess={(token) => setTurnstileToken(token)}
+              onExpire={() => setTurnstileToken("")}
+              options={{
+                theme: "auto",
+              }}
+            />
+
+            <input
+              type="hidden"
+              name="cf-turnstile-response"
+              value={turnstileToken}
+            />
+
             {/* SUBMIT BUTTON */}
 
             <Button
               type="submit"
+              disabled={pending || !turnstileToken}
               className="h-11 w-full bg-accent font-semibold text-background hover:bg-accent-hover"
             >
-              Send Message
-              <ArrowRight size={16} />
+              {pending ? "Sending..." : "Send Message"}
+
+              {!pending && <ArrowRight size={16} />}
             </Button>
           </form>
         </div>
