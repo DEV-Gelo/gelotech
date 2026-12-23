@@ -15,6 +15,18 @@ export async function sendContactMessage(
   prevState: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
+  // Honeypot field check
+
+  const honeypot = formData.get("website");
+
+  if (typeof honeypot === "string" && honeypot.trim() !== "") {
+    // Повертаємо нейтральну відповідь, не відправляючи лист
+    return {
+      success: true,
+      message: "Your message has been sent successfully!",
+    };
+  }
+
   // Validate form data
 
   const validatedFields = contactSchema.safeParse({

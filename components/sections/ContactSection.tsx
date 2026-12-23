@@ -166,6 +166,19 @@ export default function ContactSection() {
               });
             }}
           >
+            {/* HONEYPOT FIELD */}
+
+            <div className="absolute left-[-9999px]" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                type="text"
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             {/* NAME */}
 
             <Input
