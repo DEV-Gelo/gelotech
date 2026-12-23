@@ -20,10 +20,9 @@ export async function sendContactMessage(
   const honeypot = formData.get("website");
 
   if (typeof honeypot === "string" && honeypot.trim() !== "") {
-    // Повертаємо нейтральну відповідь, не відправляючи лист
     return {
-      success: true,
-      message: "Your message has been sent successfully!",
+      success: false,
+      message: "",
     };
   }
 

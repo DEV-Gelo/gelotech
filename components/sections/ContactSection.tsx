@@ -11,14 +11,8 @@ import { Label } from "@/components/ui/label";
 
 import { Turnstile } from "@marsidev/react-turnstile";
 
-import {
-  startTransition,
-  useActionState,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { sendContactMessage, type ContactFormState } from "@/actions/contact";
+import { useRef, useState, useTransition } from "react";
+import { sendContactMessage } from "@/actions/contact";
 import { toast } from "sonner";
 
 import {
@@ -28,6 +22,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 {
   /* Topic data */
@@ -45,28 +48,9 @@ export default function ContactSection() {
 
   const [turnstileToken, setTurnstileToken] = useState("");
 
-  const initialState: ContactFormState = {
-    success: false,
-    message: "",
-  };
+  const [isPending, startTransition] = useTransition();
 
-  const [state, formAction, pending] = useActionState(
-    sendContactMessage,
-    initialState,
-  );
-
-  useEffect(() => {
-    if (!state.message) return;
-
-    if (state.success) {
-      toast.success(state.message);
-      formRef.current?.reset();
-    } else {
-      const firstError = Object.values(state.errors ?? {}).flat()[0];
-
-      toast.error(firstError || state.message);
-    }
-  }, [state]);
+  const [isSuccessDialogOpen, setIsSuccessDialogOpen] = useState(false);
 
   return (
     <section
@@ -161,8 +145,27 @@ export default function ContactSection() {
 
               const formData = new FormData(event.currentTarget);
 
-              startTransition(() => {
-                formAction(formData);
+              startTransition(async () => {
+                try {
+                  const result = await sendContactMessage(
+                    { success: false, message: "" },
+                    formData,
+                  );
+
+                  if (result.success) {
+                    setIsSuccessDialogOpen(true);
+                    formRef.current?.reset();
+                    setTurnstileToken("");
+                  } else if (result.message) {
+                    const firstError = Object.values(
+                      result.errors ?? {},
+                    ).flat()[0];
+
+                    toast.error(firstError || result.message);
+                  }
+                } catch {
+                  toast.error("Something went wrong. Please try again later.");
+                }
               });
             }}
           >
@@ -249,14 +252,40 @@ export default function ContactSection() {
 
             <Button
               type="submit"
-              disabled={pending || !turnstileToken}
+              disabled={isPending || !turnstileToken}
               className="h-11 w-full bg-accent font-semibold text-background hover:bg-accent-hover"
             >
-              {pending ? "Sending..." : "Send Message"}
+              {isPending ? "Sending..." : "Send Message"}
 
-              {!pending && <ArrowRight size={16} />}
+              {!isPending && <ArrowRight size={16} />}
             </Button>
           </form>
+          <Dialog
+            open={isSuccessDialogOpen}
+            onOpenChange={setIsSuccessDialogOpen}
+          >
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle className="text-center text-xl">
+                  Message sent successfully!
+                </DialogTitle>
+
+                <DialogDescription className="text-center">
+                  Thank you for reaching out. {`I'll`} get back to you as soon
+                  as possible.
+                </DialogDescription>
+              </DialogHeader>
+
+              <DialogFooter>
+                <Button
+                  onClick={() => setIsSuccessDialogOpen(false)}
+                  className="w-full"
+                >
+                  Close
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </section>
