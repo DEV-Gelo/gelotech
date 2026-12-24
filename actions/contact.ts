@@ -103,7 +103,7 @@ export async function sendContactMessage(
     }
     const { error } = await resend.emails.send({
       from: "GELOTECH <contact@gelotech.website>",
-      to: ["chichkoff@gmail.com"],
+      to: ["contact@gelotech.website"],
       replyTo: email,
       subject: `New Contact Message: ${topic}`,
       text: `
@@ -170,7 +170,7 @@ export async function sendContactMessage(
 
           <p style="margin-top: 32px; color: #ffffff; font-size: 14px;">
             Best regards,<br />
-            <strong style="color: #e8ff00;">GELOTECH</strong>
+            <strong style="color: #e8ff00;">Oleg Chychkov</strong>
           </p>
         </div>
 
